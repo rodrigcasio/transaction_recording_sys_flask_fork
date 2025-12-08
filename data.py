@@ -27,3 +27,18 @@ def remove_transaction(id):
         if tran['id'] == id:
             transactions.remove(tran)
             return
+
+def filter_trans(max_amount, low_amount):
+    new_transactions = []
+    for tran in transactions:
+        if tran['amount'] <= float(max_amount) and tran['amount'] >= float(low_amount):
+            new_transactions.append(tran)
+        
+    return new_transactions
+
+def get_total_balance():
+    balance = 0
+    for tran in transactions:
+        balance += float(tran['amount'])
+    
+    return balance

@@ -1,6 +1,6 @@
 # 1 (importing functions from data.py too)
 from flask import Flask, request, url_for, redirect, render_template
-from data import transactions, new_transaction, find_transaction, remove_transaction
+from data import transactions, new_transaction, find_transaction, remove_transaction, filter_trans, get_total_balance
 app = Flask(__name__)
 
 # Sample data (imported from data.py)
@@ -56,8 +56,36 @@ def delete_transaction(transaction_id):
         return ({ "message": "Transaction not found" }, 400)
 
 # Search Transaction
+@app.route('/search', methods = ['GET', 'POST'])
+def search_transactions():
+    if request.method == 'GET':
+        return render_template('search.html')
+    elif request.method == 'POST':
+        max = request.form['max_amount']
+        min = request.form['min_amount']
+        
+        filtered_transactions = filter_trans(max, min)
+        
+        if filtered_transactions:
+            transactions = filtered_transactions
+            return render_template("transactions.html", transactions=transactions)
+        else:
+            return ({ "message": "No transactions within filters" }, 403)
+    else:
+        return ({ "message": "Not found" }, 404)
+    
+# Total balance:
+@app.route('/balance')
+def total_balance():
+    total = get_total_balance()
+    if total:
+        return f"Total Balance: {float(total)}"
+    
+@app.errorhandler(404)
+def api_not_found(err):
+    return ({ "message": "API not found" }, 404)
+
 # Run the Flask app
 if __name__ == "__main__":
     app.run(debug = True)
                         
-    
