@@ -4,3 +4,26 @@ transactions = [
     { 'id': 2, 'date': '2025-12-08', 'amount': 500 },
     { 'id': 3, 'date': '2025-12-09', 'amount': 1100 },
 ]
+
+
+def new_transaction(date, amount):
+    if date.strip() == "" and amount <= 0:
+        return "cannot process creation"
+    
+    new = { "id": len(transactions) + 1,
+            "date": date,
+            "amount": float(amount)
+            }
+    transactions.append(new)
+
+
+def find_transaction(id):
+    for tran in transactions:
+        if tran['id'] == id:
+            return tran
+
+def remove_transaction(id):
+    for tran in transactions:
+        if tran['id'] == id:
+            transactions.remove(tran)
+            return
